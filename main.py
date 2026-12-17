@@ -1,21 +1,22 @@
-"""Write the umbrella's excuse to /output/entry.txt."""
+"""Umbrella explanation entry."""
 
-from pathlib import Path
+import os
 
-LINE = (
-    "I did not vanish; I retired to the taxi rank after you "
-    "opened me indoors, bent my ribs, and called the storm 'a drizzle.'"
-)
+LINE = "I did not vanish; I retired to the taxi rank after you opened me indoors, bent my ribs, and called the storm 'a drizzle.'"
+
+
+def validate(text: str) -> None:
+    if "\n" in text or "\r" in text:
+        raise ValueError("entry must be a single line")
+    if not text.strip() or len(text) > 280:
+        raise ValueError("entry must be non-empty and at most 280 characters")
 
 
 def main() -> None:
-    if "\n" in LINE:
-        raise ValueError("umbrella excuse must be a single line")
-    if not 1 <= len(LINE) <= 280:
-        raise ValueError(f"umbrella excuse length out of range: {len(LINE)}")
-    out = Path("/output/entry.txt")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(LINE + "\n", encoding="utf-8")
+    validate(LINE)
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(LINE + "\n")
     print(LINE)
 
 
